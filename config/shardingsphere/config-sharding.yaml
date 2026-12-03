@@ -1,0 +1,26 @@
+databaseName: ml_db
+
+dataSources:
+  ds_0:
+    url: jdbc:postgresql://postgres-shard-0:5432/ml_db
+    username: postgres
+    password: password
+  ds_1:
+    url: jdbc:postgresql://postgres-shard-1:5432/ml_db
+    username: postgres
+    password: password
+
+rules:
+- !SHARDING
+  tables:
+    training_data:
+      actualDataNodes: ds_${0..1}.training_data
+      databaseStrategy:
+        standard:
+          shardingColumn: tenant_id
+          shardingAlgorithmName: tenant_inline
+  shardingAlgorithms:
+    tenant_inline:
+      type: INLINE
+      props:
+        algorithm-expression: ds_${tenant_id % 2}

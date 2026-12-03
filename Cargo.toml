@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = [
+    "ml-core",
+    "sharding-jni-plugin/rust-jni",
+]

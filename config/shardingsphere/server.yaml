@@ -1,0 +1,7 @@
+rules:
+  - !AUTHORITY
+    users:
+      - user: root@%
+        password: root
+    provider:
+      type: ALL_PERMITTED

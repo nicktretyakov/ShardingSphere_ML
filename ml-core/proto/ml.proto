@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package ml;
+
+service Ml {
+  rpc Predict (PredictRequest) returns (PredictResponse);
+  rpc StreamPredict (stream PredictRequest) returns (stream PredictResponse);
+  rpc ReloadModel (ReloadModelRequest) returns (ReloadModelResponse);
+}
+
+message PredictRequest {
+  int32 tenant_id = 1;
+  string data = 2;
+  repeated float features = 3;
+  string model_version = 4;
+}
+
+message PredictResponse {
+  string result = 1;
+  repeated float predictions = 2;
+  uint64 latency_us = 3;
+  string device = 4;
+}
+
+message ReloadModelRequest {
+  string model_name = 1;
+  string weights_path = 2;
+}
+
+message ReloadModelResponse {
+  bool success = 1;
+  string message = 2;
+}

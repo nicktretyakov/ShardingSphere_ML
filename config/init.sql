@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS training_data (
+    id SERIAL PRIMARY KEY,
+    tenant_id INT NOT NULL,
+    features TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
